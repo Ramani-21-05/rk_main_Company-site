@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   WARM ARCHITECTURAL MONOGRAPH & SPECIMEN WORKBENCH
+   Bespoke Design System for Ramani (rkws.in)
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F4EFE6;
+  --bg-surface-elevated: #EDE8DC;
+  
+  --ink-primary: #111216;
+  --ink-secondary: #484C56;
+  --ink-muted: #7C808E;
+  --ink-faint: #A6A9B4;
+
+  --hairline: #E6E1D6;
+  --hairline-heavy: #D0C9BA;
+  --hairline-glow: rgba(15, 76, 255, 0.25);
+
+  --accent-blue: #0F4CFF;
+  --accent-blue-tint: #EEF2FF;
+  --accent-emerald: #059669;
+  --accent-emerald-tint: #ECFDF5;
+  --accent-amber: #D97706;
+  --accent-amber-tint: #FFFBEB;
+  --accent-crimson: #DC2626;
+
+  /* Specimen Viewport Dark Theme (for high-contrast laboratory instruments) */
+  --specimen-viewport-bg: #0D0E12;
+  --specimen-surface: #15171E;
+  --specimen-hairline: #222633;
+  --specimen-ink-bright: #F4F4F6;
+  --specimen-ink-dim: #8A8F9E;
+  --specimen-accent-neon: #38BDF8;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-meta: 'Space Grotesk', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Tactile Paper Noise Overlay */
+.tactile-paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-heavy);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent-blue);
+  color: #FFFFFF;
+}
+
+/* Typography Utility Classes */
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-meta {
+  font-family: var(--font-meta);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Container */
+.monograph-container {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .monograph-container {
+    padding: 0 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .monograph-container {
+    padding: 0 3.5rem;
+  }
+}
+
+/* Architectural Grid Hairlines */
+.border-b-hairline {
+  border-bottom: 1px solid var(--hairline);
+}
+.border-t-hairline {
+  border-top: 1px solid var(--hairline);
+}
+.border-r-hairline {
+  border-right: 1px solid var(--hairline);
+}
+.border-l-hairline {
+  border-left: 1px solid var(--hairline);
+}
+.border-hairline {
+  border: 1px solid var(--hairline);
+}
+
+/* Subtle Interactive Buttons */
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-meta);
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+  text-decoration: none;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.tactile-btn-primary {
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  border-color: var(--ink-primary);
+}
+.tactile-btn-primary:hover {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 76, 255, 0.2);
+}
+
+.tactile-btn-secondary {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border-color: var(--hairline-heavy);
+}
+.tactile-btn-secondary:hover {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.tactile-btn-accent {
+  background-color: var(--accent-blue);
+  color: #FFFFFF;
+  border-color: var(--accent-blue);
+}
+.tactile-btn-accent:hover {
+  background-color: #0c3ccc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15, 76, 255, 0.3);
+}
+
+/* Badge Utility */
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+}
+
+.meta-tag-blue {
+  background: var(--accent-blue-tint);
+  border-color: rgba(15, 76, 255, 0.2);
+  color: var(--accent-blue);
+}
+
+.meta-tag-emerald {
+  background: var(--accent-emerald-tint);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: var(--accent-emerald);
+}
+
+.meta-tag-amber {
+  background: var(--accent-amber-tint);
+  border-color: rgba(217, 119, 6, 0.25);
+  color: var(--accent-amber);
+}
+
+/* Pulse indicator dot */
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+  position: relative;
+  display: inline-block;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-emerald);
+  animation: pulsePing 2s infinite ease-out;
+}
+
+@keyframes pulsePing {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Specimen Workbench Tabs */
+.specimen-tab {
+  background: transparent;
+  border: none;
+  font-family: var(--font-meta);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 1.4rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s var(--ease-spring);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.specimen-tab:hover {
+  color: var(--ink-primary);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.specimen-tab.active {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.specimen-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-blue);
+}
+
+/* Audio Waveform Animation for Mute Button */
+.audio-bar {
+  display: inline-block;
+  width: 2px;
+  height: 10px;
+  background-color: currentColor;
+  margin: 0 1px;
+  animation: audioWave 1.2s ease-in-out infinite alternate;
+}
+.audio-bar:nth-child(2) { animation-delay: 0.2s; height: 14px; }
+.audio-bar:nth-child(3) { animation-delay: 0.4s; height: 8px; }
+.audio-bar:nth-child(4) { animation-delay: 0.1s; height: 12px; }
+
+@keyframes audioWave {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.1); }
+}
+
+/* Micro-interaction Card Hover */
+.proof-card {
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), border-color 0.25s ease;
+  background: var(--bg-surface);
+}
+.proof-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -8px rgba(18, 19, 22, 0.08);
+  border-color: var(--hairline-heavy);
+}
